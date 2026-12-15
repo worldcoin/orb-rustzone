@@ -1,0 +1,22 @@
+name: Rust advisories
+
+on:
+  schedule:
+    - cron: "48 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  advisories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@0b0e072294b088b73964f1d72dfdac0951439dbd # v31.8.4
+      - run: nix develop -c cargo deny check advisories
+      - run: nix develop -c cargo deny check advisories
+        working-directory: optee
